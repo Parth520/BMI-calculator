@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .navbar {
+            background-color: #BBDCE5;
+        }
+        
+        .collapse {
+            background-color: #CFAB8D;
+        }
+        
+        .px-4 {
+            background-color: #FFF9AF;
+        }
+        
+        .btn1 {
+            color: black;
+        }
+        
+        .fixed-bottom {
+            background-color: #BBDCE5;
+        }
+        
+        input {
+            background-color: #FFF9AF;
+            color: black;
+            padding: 10px;
+            height: 50px;
+            max-width: 3000px;
+            border-radius: 5%;
+        }
+        
+        .calculator {
+            background-color: #CFAB8D;
+            padding: 20px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="collapse" id="navbarToggleExternalContent" data-bs-theme="dark">
+        <div class=" p-4">
+            <h5 class="text-body-emphasis h4">Welcome to BMI calculator</h5>
+            <span class="text-body-secondary">The BMI Calculator website is a simple online tool that helps users quickly calculate their Body Mass Index (BMI) based on height and weight. It provides instant results along with health category insights such as underweight, normal, overweight, or obese, making it easy to track and maintain a healthy lifestyle.</span>
+        </div>
+    </div>
+    <nav class="navbar">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarToggleExternalContent" aria-controls="navbarToggleExternalContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+        </div>
+    </nav>
+    <div class="px-4 py-5 my-5 text-center BMI">
+        <img class="d-block mx-auto mb-4" src="./images/ChatGPT Image Sep 7, 2025, 01_01_36 PM.png" alt="" width="72" height="82">
+        <h1 class="display-5 fw-bold text-body-emphasis">BMI Calculator</h1>
+        <div class="col-lg-6 mx-auto">
+            <h2>What is BMI?</h2>
+
+            <p class="lead mb-4">Body Mass Index (BMI) is a simple measurement that uses a person’s height and weight to estimate whether they are underweight, normal weight, overweight, or obese. It is calculated by dividing weight (in kilograms) by the square of height
+                (in meters).</p>
+
+            <h2>How is it useful?</h2>
+            <p class="lead mb-4">BMI is a quick and easy tool to: Assess whether your weight is healthy for your height. Identify potential health risks related to being underweight or overweight. Track weight changes over time. ⚠️ Note: While BMI is a useful screening tool,
+                it does not directly measure body fat or overall health, so it should be considered alongside other health factors.</p>
+            <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                <button type="button" class="btn btn1 btn-primary btn-lg px-4 gap-3">Go to calculator</button>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-3  calculator text-center">
+
+        <h1 class="text-body-emphasis h1"> BMI Calculator</h1>
+
+        <label for="number" class="number">Enter your height in meters</label>
+        <input type="number" class="height" placeholder="Enter your height in m">
+
+        <label for="number" class="number">Enter your Weight in Kilograms</label>
+        <input type="number" class="weight" placeholder="Enter your weight in kg">
+
+        <button class="calculate btn btn-primary btn-lg"> Calculate</button>
+
+        <h1 class="result"></h1>
+
+
+    </div>
+
+
+
+    <nav class="navbar fixed-bottom ">
+
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Copyright by Parth Singh Bisen</a>
+        </div>
+    </nav>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <script>
+        $(".BMI").show("1000");
+        $(".calculator").hide();
+        $(".btn1").on("click", function() {
+            $(".BMI").fadeOut(1000);
+            $(".calculator").slideUp(1000).fadeIn();
+
+
+        });
+        $(".calculate").on("click", function() {
+            let height = parseFloat($(".height").val());
+            let weight = parseFloat($(".weight").val());
+            let container = "";
+            if (height > 0 && weight > 0) {
+                var bmi = (weight / (height * height));
+                if (bmi > 24.9) {
+                    container = `your bmi is ${bmi}, You need some weightloss (overweight)`;
+                } else if (bmi < 18) {
+                    container = `your bmi is ${bmi}, You need to take increase some calory intake (Underweight)`;
+                } else {
+                    container = `your bmi is ${bmi}, Just perfect`;
+                }
+                $(".result").html(container);
+            } else {
+                container = "Please enter correct measures";
+                $(".result").html(container);
+
+            }
+        });
+    </script>
+</body>
+
+</html>
